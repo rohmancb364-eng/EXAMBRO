@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1769d2">
+  <title>EXAMBRO AEP 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="EXAMBRO AEP">
+      <span class="brand-icon">E</span>
+      <span><b>EXAMBRO</b><small>AEP EXAM SYSTEM</small></span>
+    </a>
+    <span class="top-year">2026</span>
+  </header>
+
+  <main class="main-wrap">
+    <section id="page-identity" class="page active">
+      <div class="welcome-card">
+        <div class="eyebrow">PLATFORM UJIAN ONLINE</div>
+        <h1>Selamat Datang!</h1>
+        <p class="muted">Silakan lengkapi identitas untuk mengikuti ujian.</p>
+        <form id="identity-form">
+          <label for="full-name">NAMA LENGKAP</label>
+          <input id="full-name" type="text" maxlength="70" placeholder="Masukkan nama lengkap" autocomplete="name" required>
+          <label for="school-name">ASAL SEKOLAH</label>
+          <input id="school-name" type="text" maxlength="90" placeholder="Masukkan asal sekolah" required>
+          <button class="btn primary full" type="submit">LANJUTKAN <span>→</span></button>
+        </form>
+        <div class="small-note">Pastikan nama dan sekolah sudah benar.</div>
+      </div>
+    </section>
+
+    <section id="page-subject" class="page">
+      <div class="section-heading">
+        <div class="eyebrow">PERSIAPAN UJIAN</div>
+        <h1>Pilih Mata Pelajaran</h1>
+        <p class="muted">Halo, <strong id="subject-student-name">Peserta</strong>. Silakan pilih ujian.</p>
+      </div>
+      <article class="subject-card">
+        <div class="subject-icon">📘</div>
+        <div class="subject-info">
+          <h2>Bahasa Indonesia</h2>
+          <p>20 Soal · Pilihan Ganda · 30 Menit</p>
+        </div>
+        <span class="available">Tersedia</span>
+        <button id="start-exam-btn" class="btn primary full">MENGERJAKAN <span>→</span></button>
+      </article>
+      <div class="participant-strip">
+        <span>Peserta</span>
+        <b id="subject-student-school">-</b>
+      </div>
+    </section>
+
+    <section id="page-exam" class="page">
+      <div class="exam-header">
+        <div>
+          <div class="eyebrow">BAHASA INDONESIA</div>
+          <h1>Ruang Ujian</h1>
+        </div>
+        <div class="timer-box"><small>WAKTU TERSISA</small><strong id="timer">30:00</strong></div>
+      </div>
+      <div class="candidate-card">
+        <div class="avatar" id="candidate-avatar">P</div>
+        <div><b id="candidate-name">Peserta</b><small id="candidate-school">Asal sekolah</small></div>
+        <span class="live-dot">SEDANG UJIAN</span>
+      </div>
+      <div class="exam-layout">
+        <article class="question-card">
+          <div class="question-meta"><span id="question-number">SOAL NOMOR 1</span><span id="answer-status">Belum dijawab</span></div>
+          <h2 id="question-text">Memuat soal...</h2>
+          <div id="options" class="options"></div>
+          <div class="question-actions">
+            <button id="prev-btn" class="btn outline">← Sebelumnya</button>
+            <button id="doubt-btn" class="btn doubt">Tandai ragu-ragu</button>
+            <button id="next-btn" class="btn primary">Berikutnya →</button>
+          </div>
+        </article>
+        <aside class="question-nav">
+          <h3>Daftar Soal</h3>
+          <p class="muted tiny">Pilih nomor untuk berpindah soal.</p>
+          <div id="question-grid" class="number-grid"></div>
+          <div class="legend">
+            <span><i class="legend-blue"></i> Yakin / dijawab</span>
+            <span><i class="legend-yellow"></i> Ragu-ragu</span>
+            <span><i class="legend-gray"></i> Belum dijawab</span>
+          </div>
+          <button id="finish-btn" class="btn finish full">SELESAI UJIAN</button>
+        </aside>
+      </div>
+      <p class="exam-footnote">Tetap berada di halaman ujian selama pengerjaan berlangsung.</p>
+    </section>
+
+    <section id="page-result" class="page">
+      <div class="result-card">
+        <div class="result-icon">✓</div>
+        <div class="eyebrow">UJIAN SELESAI</div>
+        <h1>Hasil Ujian</h1>
+        <div class="score" id="result-score">0</div>
+        <div class="score-caption">NILAI AKHIR</div>
+        <span class="result-status" id="result-status">Selesai</span>
+        <div class="result-details">
+          <h3>Identitas Peserta</h3>
+          <div class="detail-row"><span>Nama</span><b id="result-name">-</b></div>
+          <div class="detail-row"><span>Asal sekolah</span><b id="result-school">-</b></div>
+          <div class="detail-row"><span>Mata pelajaran</span><b>Bahasa Indonesia</b></div>
+          <div class="detail-row"><span>Durasi mengerjakan</span><b id="result-duration">-</b></div>
+          <div class="stats">
+            <div class="stat correct"><strong id="correct-count">0</strong><span>Benar</span></div>
+            <div class="stat wrong"><strong id="wrong-count">0</strong><span>Salah / kosong</span></div>
+          </div>
+        </div>
+        <button id="review-btn" class="btn primary full">LIHAT PEMBAHASAN</button>
+        <button id="new-attempt-btn" class="btn outline full">KEMBALI KE AWAL</button>
+      </div>
+      <div id="review-panel" class="review-panel hidden">
+        <div class="review-heading"><h2>Pembahasan Soal</h2><p class="muted">Periksa jawaban dan pelajari penjelasannya.</p></div>
+        <div id="review-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 Aep. All Rights Reserved.</footer>
+
+  <div id="confirm-start" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <div class="modal-card">
+      <div class="modal-symbol">!</div>
+      <h2 id="start-title">APAKAH ANDA SUDAH YAKIN?</h2>
+      <p>Anda akan memulai ujian Bahasa Indonesia selama 30 menit.</p>
+      <div class="rules-box">
+        <b>PERATURAN UJIAN</b>
+        <ul>
+          <li>Dilarang berpindah tab atau meninggalkan halaman ujian.</li>
+          <li>Sistem akan memberikan maksimal 3 peringatan.</li>
+          <li>Jika mencapai 3 pelanggaran, jawaban akan dikumpulkan otomatis.</li>
+          <li>Pastikan perangkat dan koneksi siap sebelum mulai.</li>
+        </ul>
+      </div>
+      <div class="modal-actions">
+        <button id="cancel-start" class="btn outline">KEMBALI</button>
+        <button id="confirm-start-btn" class="btn primary">SAYA SIAP</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirm-finish" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="finish-title">
+    <div class="modal-card">
+      <div class="modal-symbol blue">?</div>
+      <h2 id="finish-title">YAKIN INGIN MENGAKHIRI UJIAN?</h2>
+      <p>Jawaban akan dikumpulkan dan Anda tidak dapat kembali mengubahnya.</p>
+      <div class="modal-actions">
+        <button id="cancel-finish" class="btn outline">KEMBALI</button>
+        <button id="confirm-finish-btn" class="btn primary">YA, KUMPULKAN</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="warning-modal" class="modal warning-modal hidden" role="alertdialog" aria-modal="true" aria-labelledby="warning-title">
+    <div class="modal-card warning-card">
+      <div class="warning-symbol">!</div>
+      <div class="eyebrow danger-text">SISTEM KEAMANAN UJIAN</div>
+      <h2 id="warning-title">PELANGGARAN TERDETEKSI!</h2>
+      <div class="violation-count" id="violation-count">1 / 3</div>
+      <p id="violation-message">Anda meninggalkan halaman ujian.</p>
+      <p class="warning-explain">Harap tetap berada di halaman ujian. Jika mencapai 3 pelanggaran, ujian akan dikumpulkan otomatis.</p>
+      <button id="ack-warning" class="btn danger full">IYA, SAYA MENGERTI</button>
+    </div>
+  </div>
+
+  <audio id="warning-audio" src="peringatan.mp3" preload="auto" loop></audio>
+  <script src="questions.js"></script>
+  <script src="timer.js"></script>
+  <script src="exam.js"></script>
+  <script src="anticheat.js"></script>
+  <script src="result.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
