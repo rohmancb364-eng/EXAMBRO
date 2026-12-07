@@ -1,182 +1,508 @@
 <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#1769d2">
   <title>EXAMBRO AEP 2026</title>
-  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f1f5f9;
+      color: #1e293b;
+      min-height: 100vh;
+    }
+
+    header {
+      background: #1455c0;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 25px;
+      margin-bottom: 7px;
+    }
+
+    header p {
+      font-size: 13px;
+      opacity: .9;
+    }
+
+    main {
+      max-width: 750px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+
+    .panel {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px #0000000d;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: #123d83;
+    }
+
+    .description {
+      color: #64748b;
+      margin-bottom: 22px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin: 8px 0 15px;
+      font-size: 15px;
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      border-radius: 9px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: bold;
+      background: #1455c0;
+      color: white;
+    }
+
+    button:hover {
+      background: #0d3f96;
+    }
+
+    .full {
+      width: 100%;
+    }
+
+    .subject-card {
+      width: 100%;
+      background: white;
+      border: 1px solid #dbeafe;
+      color: #1e293b;
+      padding: 20px;
+      margin-bottom: 13px;
+      text-align: left;
+      border-radius: 12px;
+    }
+
+    .subject-card:hover {
+      background: #eff6ff;
+      border-color: #1455c0;
+    }
+
+    .subject-card h3 {
+      color: #1455c0;
+      margin-bottom: 8px;
+    }
+
+    .subject-card p {
+      font-weight: normal;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    .subject-card small {
+      color: #475569;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .question {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 20px 0;
+      line-height: 1.5;
+    }
+
+    .option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      margin: 10px 0;
+      font-weight: normal;
+    }
+
+    .option.selected {
+      background: #dbeafe;
+      border-color: #1455c0;
+    }
+
+    .top-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: #475569;
+      font-size: 14px;
+    }
+
+    .progress {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 20px;
+      margin-top: 15px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #1455c0;
+      width: 0%;
+    }
+
+    .result-score {
+      font-size: 45px;
+      font-weight: bold;
+      color: #1455c0;
+      text-align: center;
+      margin: 20px;
+    }
+
+    .review-item {
+      padding: 14px 0;
+      border-bottom: 1px solid #e2e8f0;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 12px;
+      padding: 25px;
+    }
+  </style>
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="EXAMBRO AEP">
-      <span class="brand-icon">E</span>
-      <span><b>EXAMBRO</b><small>AEP EXAM SYSTEM</small></span>
-    </a>
-    <span class="top-year">2026</span>
-  </header>
 
-  <main class="main-wrap">
-    <section id="page-identity" class="page active">
-      <div class="welcome-card">
-        <div class="eyebrow">PLATFORM UJIAN ONLINE</div>
-        <h1>Selamat Datang!</h1>
-        <p class="muted">Silakan lengkapi identitas untuk mengikuti ujian.</p>
-        <form id="identity-form">
-          <label for="full-name">NAMA LENGKAP</label>
-          <input id="full-name" type="text" maxlength="70" placeholder="Masukkan nama lengkap" autocomplete="name" required>
-          <label for="school-name">ASAL SEKOLAH</label>
-          <input id="school-name" type="text" maxlength="90" placeholder="Masukkan asal sekolah" required>
-          <button class="btn primary full" type="submit">LANJUTKAN <span>→</span></button>
-        </form>
-        <div class="small-note">Pastikan nama dan sekolah sudah benar.</div>
-      </div>
-    </section>
+<header>
+  <h1>EXAMBRO AEP 2026</h1>
+  <p>Electronic Examination System</p>
+</header>
 
-    <section id="page-subject" class="page">
-      <div class="section-heading">
-        <div class="eyebrow">PERSIAPAN UJIAN</div>
-        <h1>Pilih Mata Pelajaran</h1>
-        <p class="muted">Halo, <strong id="subject-student-name">Peserta</strong>. Silakan pilih ujian.</p>
-      </div>
-      <article class="subject-card">
-        <div class="subject-icon">📘</div>
-        <div class="subject-info">
-          <h2>Bahasa Indonesia</h2>
-          <h1>ENGLISH EASY (KHUSUS KIA)</h1>
-          <p>20 Soal · Pilihan Ganda · 30 Menit</p>
-        </div>
-        <span class="available">Tersedia</span>
-        <button id="start-exam-btn" class="btn primary full">MENGERJAKAN <span>→</span></button>
-      </article>
-      <div class="participant-strip">
-        <span>Peserta</span>
-        <b id="subject-student-school">-</b>
-      </div>
-    </section>
+<main>
 
-    <section id="page-exam" class="page">
-      <div class="exam-header">
-        <div>
-          <div class="eyebrow">ENGLISH EASY (KHUSUS KIA)</div>
-          <div class="eyebrow">Bahasa Indonesia</div>
-          <h1>Ruang Ujian</h1>
-        </div>
-        <div class="timer-box"><small>WAKTU TERSISA</small><strong id="timer">30:00</strong></div>
-      </div>
-      <div class="candidate-card">
-        <div class="avatar" id="candidate-avatar">P</div>
-        <div><b id="candidate-name">Peserta</b><small id="candidate-school">Asal sekolah</small></div>
-        <span class="live-dot">SEDANG UJIAN</span>
-      </div>
-      <div class="exam-layout">
-        <article class="question-card">
-          <div class="question-meta"><span id="question-number">SOAL NOMOR 1</span><span id="answer-status">Belum dijawab</span></div>
-          <h2 id="question-text">Memuat soal...</h2>
-          <div id="options" class="options"></div>
-          <div class="question-actions">
-            <button id="prev-btn" class="btn outline">← Sebelumnya</button>
-            <button id="doubt-btn" class="btn doubt">Tandai ragu-ragu</button>
-            <button id="next-btn" class="btn primary">Berikutnya →</button>
-          </div>
-        </article>
-        <aside class="question-nav">
-          <h3>Daftar Soal</h3>
-          <p class="muted tiny">Pilih nomor untuk berpindah soal.</p>
-          <div id="question-grid" class="number-grid"></div>
-          <div class="legend">
-            <span><i class="legend-blue"></i> Yakin / dijawab</span>
-            <span><i class="legend-yellow"></i> Ragu-ragu</span>
-            <span><i class="legend-gray"></i> Belum dijawab</span>
-          </div>
-          <button id="finish-btn" class="btn finish full">SELESAI UJIAN</button>
-        </aside>
-      </div>
-      <p class="exam-footnote">Tetap berada di halaman ujian selama pengerjaan berlangsung.</p>
-    </section>
+  <!-- HALAMAN IDENTITAS -->
+  <section id="identity-page" class="panel">
+    <h2>Identitas Peserta</h2>
+    <p class="description">Silakan isi identitas sebelum memulai ujian.</p>
 
-    <section id="page-result" class="page">
-      <div class="result-card">
-        <div class="result-icon">✓</div>
-        <div class="eyebrow">UJIAN SELESAI</div>
-        <h1>Hasil Ujian</h1>
-        <div class="score" id="result-score">0</div>
-        <div class="score-caption">NILAI AKHIR</div>
-        <span class="result-status" id="result-status">Selesai</span>
-        <div class="result-details">
-          <h3>Identitas Peserta</h3>
-          <div class="detail-row"><span>Nama</span><b id="result-name">-</b></div>
-          <div class="detail-row"><span>Asal sekolah</span><b id="result-school">-</b></div>
-          <div class="detail-row"><span>Mata pelajaran</span><b>Bahasa Indonesia</b></div>
-          <div class="detail-row"><span>Durasi mengerjakan</span><b id="result-duration">-</b></div>
-          <div class="stats">
-            <div class="stat correct"><strong id="correct-count">0</strong><span>Benar</span></div>
-            <div class="stat wrong"><strong id="wrong-count">0</strong><span>Salah / kosong</span></div>
-          </div>
-        </div>
-        <button id="review-btn" class="btn primary full">LIHAT PEMBAHASAN</button>
-        <button id="new-attempt-btn" class="btn outline full">KEMBALI KE AWAL</button>
-      </div>
-      <div id="review-panel" class="review-panel hidden">
-        <div class="review-heading"><h2>Pembahasan Soal</h2><p class="muted">Periksa jawaban dan pelajari penjelasannya.</p></div>
-        <div id="review-list"></div>
-      </div>
-    </section>
-  </main>
+    <label>Nama lengkap</label>
+    <input type="text" id="student-name" placeholder="Masukkan nama kamu">
 
-  <footer>© 2026 Aep. All Rights Reserved.</footer>
+    <label>Kelas</label>
+    <input type="text" id="student-class" placeholder="Contoh: X-7">
 
-  <div id="confirm-start" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="start-title">
-    <div class="modal-card">
-      <div class="modal-symbol">!</div>
-      <h2 id="start-title">APAKAH ANDA SUDAH YAKIN?</h2>
-      <p>Anda akan memulai ujian Bahasa Indonesia selama 30 menit.</p>
-      <div class="rules-box">
-        <b>PERATURAN UJIAN</b>
-        <ul>
-          <li>Dilarang berpindah tab atau meninggalkan halaman ujian.</li>
-          <li>Sistem akan memberikan maksimal 3 peringatan.</li>
-          <li>Jika mencapai 3 pelanggaran, jawaban akan dikumpulkan otomatis.</li>
-          <li>Pastikan perangkat dan koneksi siap sebelum mulai.</li>
-        </ul>
-      </div>
-      <div class="modal-actions">
-        <button id="cancel-start" class="btn outline">KEMBALI</button>
-        <button id="confirm-start-btn" class="btn primary">SAYA SIAP</button>
-      </div>
+    <button class="full" onclick="showSubjects()">
+      Lanjutkan
+    </button>
+  </section>
+
+  <!-- HALAMAN PILIH PELAJARAN -->
+  <section id="subject-page" class="panel hidden">
+    <h2>Pilih Mata Pelajaran</h2>
+    <p class="description">
+      Silakan pilih mata pelajaran yang ingin dikerjakan.
+    </p>
+
+    <div id="subject-list"></div>
+  </section>
+
+  <!-- HALAMAN KONFIRMASI -->
+  <section id="confirm-page" class="panel hidden">
+    <h2>Konfirmasi Ujian</h2>
+    <p id="confirm-subject"></p>
+    <p class="description">
+      Jumlah soal: 10 soal<br>
+      Waktu: 30 menit
+    </p>
+
+    <button class="full" onclick="beginExam()">
+      MULAI UJIAN
+    </button>
+
+    <button class="full" style="margin-top:10px;background:#64748b"
+      onclick="backToSubjects()">
+      Kembali
+    </button>
+  </section>
+
+  <!-- HALAMAN UJIAN -->
+  <section id="exam-page" class="panel hidden">
+    <div class="top-info">
+      <span id="exam-subject"></span>
+      <span id="timer">30:00</span>
     </div>
-  </div>
 
-  <div id="confirm-finish" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="finish-title">
-    <div class="modal-card">
-      <div class="modal-symbol blue">?</div>
-      <h2 id="finish-title">YAKIN INGIN MENGAKHIRI UJIAN?</h2>
-      <p>Jawaban akan dikumpulkan dan Anda tidak dapat kembali mengubahnya.</p>
-      <div class="modal-actions">
-        <button id="cancel-finish" class="btn outline">KEMBALI</button>
-        <button id="confirm-finish-btn" class="btn primary">YA, KUMPULKAN</button>
-      </div>
+    <div class="progress">
+      <div class="progress-bar" id="progress-bar"></div>
     </div>
-  </div>
 
-  <div id="warning-modal" class="modal warning-modal hidden" role="alertdialog" aria-modal="true" aria-labelledby="warning-title">
-    <div class="modal-card warning-card">
-      <div class="warning-symbol">!</div>
-      <div class="eyebrow danger-text">SISTEM KEAMANAN UJIAN</div>
-      <h2 id="warning-title">PELANGGARAN TERDETEKSI!</h2>
-      <div class="violation-count" id="violation-count">1 / 3</div>
-      <p id="violation-message">Anda meninggalkan halaman ujian.</p>
-      <p class="warning-explain">Harap tetap berada di halaman ujian. Jika mencapai 3 pelanggaran, ujian akan dikumpulkan otomatis.</p>
-      <button id="ack-warning" class="btn danger full">IYA, SAYA MENGERTI</button>
-    </div>
-  </div>
+    <p id="question-number" style="margin-top:20px"></p>
+    <div class="question" id="question-text"></div>
+    <div id="options"></div>
 
-  <audio id="warning-audio" src="peringatan.mp3" preload="auto" loop></audio>
-  <script src="questions.js"></script>
-  <script src="timer.js"></script>
-  <script src="exam.js"></script>
-  <script src="anticheat.js"></script>
-  <script src="result.js"></script>
-  <script src="app.js"></script>
+    <button class="full" id="next-button" onclick="nextQuestion()">
+      Soal Berikutnya
+    </button>
+  </section>
+
+  <!-- HALAMAN HASIL -->
+  <section id="result-page" class="panel hidden">
+    <h2 style="text-align:center">Hasil Ujian</h2>
+
+    <div class="result-score" id="score"></div>
+
+    <p id="result-info" style="text-align:center"></p>
+
+    <h3 style="margin-top:25px">Pembahasan Jawaban</h3>
+    <div id="review"></div>
+
+    <button class="full" style="margin-top:20px"
+      onclick="location.reload()">
+      Kembali ke Awal
+    </button>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 Aep | EXAMBRO AEP
+</footer>
+
+<script src="questions.js"></script>
+
+<script>
+  let selectedSubject = null;
+  let currentQuestion = 0;
+  let answers = [];
+  let studentName = "";
+  let studentClass = "";
+  let timeLeft = 1800;
+  let timerInterval = null;
+
+  const pages = [
+    "identity-page",
+    "subject-page",
+    "confirm-page",
+    "exam-page",
+    "result-page"
+  ];
+
+  function showPage(pageId) {
+    pages.forEach(id => {
+      document.getElementById(id).classList.add("hidden");
+    });
+
+    document.getElementById(pageId).classList.remove("hidden");
+  }
+
+  function showSubjects() {
+    studentName = document.getElementById("student-name").value.trim();
+    studentClass = document.getElementById("student-class").value.trim();
+
+    if (!studentName || !studentClass) {
+      alert("Nama dan kelas harus diisi!");
+      return;
+    }
+
+    renderSubjects();
+    showPage("subject-page");
+  }
+
+  function renderSubjects() {
+    const container = document.getElementById("subject-list");
+    container.innerHTML = "";
+
+    SUBJECTS.forEach(subject => {
+      const button = document.createElement("button");
+      button.className = "subject-card";
+
+      const title = document.createElement("h3");
+      title.textContent = subject.title;
+
+      const description = document.createElement("p");
+      description.textContent = subject.description;
+
+      const small = document.createElement("small");
+      small.textContent = subject.questions.length + " soal";
+
+      button.append(title, description, small);
+
+      button.onclick = () => {
+        selectedSubject = subject;
+        document.getElementById("confirm-subject").textContent =
+          "Mata Pelajaran: " + subject.title;
+        showPage("confirm-page");
+      };
+
+      container.appendChild(button);
+    });
+  }
+
+  function backToSubjects() {
+    showPage("subject-page");
+  }
+
+  function beginExam() {
+    if (!selectedSubject) return;
+
+    currentQuestion = 0;
+    answers = new Array(selectedSubject.questions.length).fill(null);
+    timeLeft = selectedSubject.duration * 60;
+
+    document.getElementById("exam-subject").textContent =
+      selectedSubject.title;
+
+    showPage("exam-page");
+    renderQuestion();
+    startTimer();
+  }
+
+  function renderQuestion() {
+    const questions = selectedSubject.questions;
+    const question = questions[currentQuestion];
+
+    document.getElementById("question-number").textContent =
+      "Soal " + (currentQuestion + 1) + " dari " + questions.length;
+
+    document.getElementById("question-text").textContent = question.q;
+
+    document.getElementById("progress-bar").style.width =
+      ((currentQuestion + 1) / questions.length * 100) + "%";
+
+    const optionsContainer = document.getElementById("options");
+    optionsContainer.innerHTML = "";
+
+    question.o.forEach((option, index) => {
+      const button = document.createElement("button");
+      button.className = "option";
+      button.textContent = String.fromCharCode(65 + index) + ". " + option;
+
+      if (answers[currentQuestion] === index) {
+        button.classList.add("selected");
+      }
+
+      button.onclick = () => {
+        answers[currentQuestion] = index;
+        renderQuestion();
+      };
+
+      optionsContainer.appendChild(button);
+    });
+
+    const nextButton = document.getElementById("next-button");
+
+    if (currentQuestion === questions.length - 1) {
+      nextButton.textContent = "Selesaikan Ujian";
+    } else {
+      nextButton.textContent = "Soal Berikutnya";
+    }
+  }
+
+  function nextQuestion() {
+    if (answers[currentQuestion] === null) {
+      alert("Pilih jawaban terlebih dahulu!");
+      return;
+    }
+
+    if (currentQuestion < selectedSubject.questions.length - 1) {
+      currentQuestion++;
+      renderQuestion();
+    } else {
+      finishExam();
+    }
+  }
+
+  function startTimer() {
+    clearInterval(timerInterval);
+    updateTimer();
+
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      updateTimer();
+
+      if (timeLeft <= 0) {
+        finishExam();
+      }
+    }, 1000);
+  }
+
+  function updateTimer() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+
+    document.getElementById("timer").textContent =
+      String(minutes).padStart(2, "0") + ":" +
+      String(seconds).padStart(2, "0");
+  }
+
+  function finishExam() {
+    clearInterval(timerInterval);
+
+    const questions = selectedSubject.questions;
+    let correct = 0;
+
+    questions.forEach((question, index) => {
+      if (answers[index] === question.a) {
+        correct++;
+      }
+    });
+
+    const score = Math.round((correct / questions.length) * 100);
+
+    document.getElementById("score").textContent = score;
+    document.getElementById("result-info").textContent =
+      studentName + " | " + studentClass +
+      " | " + selectedSubject.title +
+      " | Benar: " + correct + " dari " + questions.length;
+
+    const review = document.getElementById("review");
+    review.innerHTML = "";
+
+    questions.forEach((question, index) => {
+      const item = document.createElement("div");
+      item.className = "review-item";
+
+      const yourAnswer = answers[index] === null
+        ? "Tidak dijawab"
+        : question.o[answers[index]];
+
+      const correctAnswer = question.o[question.a];
+
+      item.textContent =
+        "Soal " + (index + 1) + ": " + question.q +
+        "\nJawaban kamu: " + yourAnswer +
+        "\nJawaban benar: " + correctAnswer +
+        "\nPembahasan: " + question.e;
+
+      review.appendChild(item);
+    });
+
+    showPage("result-page");
+  }
+</script>
+
 </body>
 </html>
